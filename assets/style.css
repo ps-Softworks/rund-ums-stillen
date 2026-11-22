@@ -407,7 +407,7 @@ section { padding: 96px 0; }
 }
 .format-card + .format-card { background: var(--card-online), var(--raised); }
 /* Anheben beim Drüberfahren – einheitlich für alle Karten (nur Geräte mit Maus) */
-.format-card, .event, .event-card, .about-facts, .steps li, .topics li, .orbit-stop span, .orbit-list span, .request-info li {
+.format-card, .event, .event-card, .about-facts, .steps li, .topics li, .orbit-stop span, .orbit-list span {
   transition: transform 0.2s ease, translate 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 @media (hover: hover) {
@@ -416,7 +416,7 @@ section { padding: 96px 0; }
     box-shadow: 0 24px 50px -28px rgba(0, 0, 0, 0.45);
   }
   .event-card:hover { border-color: var(--ring); }
-  .steps li:hover, .topics li:hover, .request-info li:hover { transform: translateY(-3px); }
+  .steps li:hover, .topics li:hover { transform: translateY(-3px); }
   .topics li:hover strong::before, .orbit-stop span:hover::before { box-shadow: 0 0 0 5px var(--warm-soft); }
   /* Kreis-Labels: eigene translate-Eigenschaft, damit die Einblend-Animation nicht stört */
   .orbit-stop span:hover, .orbit-list span:hover { translate: 0 -3px; border-color: var(--ring); }
