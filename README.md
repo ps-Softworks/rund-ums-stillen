@@ -6,7 +6,7 @@ Statische Website für die Stillberatung von Inna Singer (GitHub Pages).
 - Fotos: `assets/img/inna.jpg` (Kreis im Hero) und `assets/img/inna-portrait.jpg` – im HTML auskommentierte `<img>`-Zeilen aktivieren
 - Stillberatung: Dauer und Preis für Hausbesuch und Online, Einzugsgebiet der Hausbesuche
 - Impressum und Datenschutz vollständig ausfüllen
-- Workshop-Termin „Sanftes Abstillen“ (30.11.2026) nach Ablauf ersetzen/entfernen (Abschnitt `#termine`)
+- Nächster Workshop-Termin: große Terminkarte (`event-next`) im Abschnitt `#termine` wieder einsetzen (Vorlage in der Git-Historie, Commit 07aa01c)
 - Formular: `data-endpoint` in `index.html` auf einen Formular-Dienst setzen (z. B. Formspree), sonst öffnet sich das E-Mail-Programm
 
 ## Design
