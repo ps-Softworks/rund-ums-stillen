@@ -422,7 +422,18 @@ section { padding: 96px 0; }
   .orbit-stop span:hover, .orbit-list span:hover { translate: 0 -3px; border-color: var(--ring); }
   .steps li:hover::before { background: var(--accent); color: var(--on-accent); }
 }
-.format-card p { color: var(--secondary); margin: 16px 0 20px; }
+.format-card h3 { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 1.6rem; }
+.format-card h3 svg {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.format-card p { color: var(--secondary); margin: 14px 0 24px; }
 .format-card .btn { margin-top: auto; width: 100%; }
 
 .facts-row {
@@ -449,10 +460,7 @@ section { padding: 96px 0; }
   background: var(--accent-soft);
   color: var(--content);
 }
-/* Format nicht nur über Farbe: eigenes Symbol je Format */
-.tag-place::before, .tag-online::before { content: ""; flex: none; }
-.tag-place::before { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
-.tag-online::before { width: 11px; height: 8px; border-radius: 2px; border: 2px solid var(--accent); }
+.tag-place::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
 
 .topics-title { margin: 56px 0 18px; font-size: 1.25rem; }
 .topics {
