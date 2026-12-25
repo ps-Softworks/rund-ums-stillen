@@ -12,7 +12,7 @@ Statische Website für die Stillberatung von Inna Singer (GitHub Pages).
 - Formular: `data-endpoint` in `index.html` auf einen Formular-Dienst setzen (z. B. Formspree), sonst öffnet sich das E-Mail-Programm
 
 ## Design
-Leitidee „rund ums“: der Stillkreis mit den fünf Phasen. Hell = Milchweiß/Nachtblau, Dunkel = Nachtlicht.
+Leitidee „rund ums“: der Stillkreis mit den sechs Themen. Hell = Milchweiß/Nachtblau, Dunkel = Nachtlicht.
 Rundschrift (`ui-rounded`, Fallback Nunito lokal), Systemschrift für Text. Keine externen Dienste, keine Cookies.
 
 ## Cache
