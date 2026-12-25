@@ -533,7 +533,7 @@ section { padding: 96px 0; }
 
 .events {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   list-style: none;
   margin: 0;
@@ -765,6 +765,7 @@ legend, .label {
   .hero-grid, .request, .about { grid-template-columns: 1fr; gap: 40px; }
   .hero-grid > .orbit-col { order: -1; }
   .events { grid-template-columns: repeat(2, 1fr); }
+  .event-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .orbit { --size: min(340px, calc(100% - 150px)); }
 
   .steps { grid-template-columns: 1fr; }

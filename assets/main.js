@@ -139,7 +139,7 @@
 
     var body = [
       "Beratung: " + data.get("format"),
-      "Phase: " + (data.get("phase") || "-"),
+      "Thema: " + (data.getAll("thema").join(", ") || "-"),
       "Zeit: " + zeiten,
       "",
       "Name: " + data.get("name"),
