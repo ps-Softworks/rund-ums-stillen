@@ -4,7 +4,7 @@ Statische Website für die Stillberatung von Inna Singer (GitHub Pages).
 
 ## Offene Platzhalter (gelb markiert auf der Seite)
 - Fotos: `assets/img/inna.jpg` (Kreis im Hero) und `assets/img/inna-portrait.jpg` – im HTML auskommentierte `<img>`-Zeilen aktivieren
-- Stillberatung: Dauer und Preis für Hausbesuch und Online (auf der Seite vorerst ausgeblendet), Einzugsgebiet der Hausbesuche
+- Stillberatung: Einzugsgebiet der Hausbesuche
 - Impressum (auf der Seite nicht mehr markiert): Anschrift, USt-IdNr. oder Hinweis auf Kleinunternehmerregelung (§ 19 UStG)
 - Datenschutz (auf der Seite nicht mehr markiert): Anschrift, Details und Rechtsgrundlage zum Hosting, Versandweg des Formulars
 - Impressum und Datenschutz danach prüfen lassen

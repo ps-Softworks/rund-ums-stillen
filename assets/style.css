@@ -462,6 +462,14 @@ section { padding: 96px 0; }
 }
 .tag-place::before { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); }
 
+/* Preis mit Sternchen unter den beiden Karten */
+.price-note { margin-top: 28px; }
+.price-line { margin: 0 0 14px; font-size: 1.05rem; }
+.price-line strong { font: 700 1.6rem/1.2 var(--display); margin-right: 4px; }
+.price-details { max-width: 760px; color: var(--secondary); font-size: 0.9rem; line-height: 1.55; }
+.price-details p { margin: 0 0 8px; }
+.price-details b { color: var(--content); font-weight: 600; }
+
 .topics-title { margin: 56px 0 18px; font-size: 1.25rem; }
 .topics {
   display: grid;
