@@ -20,16 +20,21 @@
   var menuBtn = document.querySelector(".menu-btn");
   var navLinks = document.getElementById("nav-links");
   if (menuBtn && navLinks) {
-    menuBtn.addEventListener("click", function () {
-      var open = navLinks.classList.toggle("open");
+    var setMenu = function (open) {
+      navLinks.classList.toggle("open", open);
       menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-      menuBtn.textContent = open ? "Schließen" : "Menü";
+      menuBtn.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
+    };
+    menuBtn.addEventListener("click", function () {
+      setMenu(!navLinks.classList.contains("open"));
     });
     navLinks.addEventListener("click", function (e) {
-      if (e.target.closest("a")) {
-        navLinks.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
-        menuBtn.textContent = "Menü";
+      if (e.target.closest("a")) setMenu(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && navLinks.classList.contains("open")) {
+        setMenu(false);
+        menuBtn.focus();
       }
     });
   }

@@ -265,16 +265,37 @@ p { margin: 0 0 1em; }
 
 .menu-btn {
   display: none;
-  min-height: 44px;
-  padding: 0 16px;
+  place-items: center;
+  width: 48px;
+  height: 44px;
+  padding: 0;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--raised);
   color: var(--content);
-  font: 600 0.95rem/1 var(--text);
   cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.15s;
 }
+.menu-btn:active { transform: scale(0.92); }
 .menu-btn[aria-expanded="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+/* Drei Striche, die sich beim Öffnen zum X drehen */
+.menu-icon { position: relative; display: block; width: 20px; height: 14px; }
+.menu-icon i {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.3s cubic-bezier(.2, .8, .2, 1), opacity 0.2s;
+}
+.menu-icon i:nth-child(1) { top: 0; }
+.menu-icon i:nth-child(2) { top: 6px; }
+.menu-icon i:nth-child(3) { top: 12px; }
+.menu-btn[aria-expanded="true"] i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] i:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
+.menu-btn[aria-expanded="true"] i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 
 /* ---------- Hero ---------- */
 .hero { padding: 64px 0 104px; background: var(--hero-bg); }
@@ -796,10 +817,9 @@ legend, .label {
   section { padding: 64px 0; }
   .hero { padding: 24px 0 56px; }
   /* Menü statt Linkleiste; Termin-Aktion sitzt unten in der CTA-Leiste */
-  .menu-btn { display: inline-flex; align-items: center; }
+  .menu-btn { display: grid; }
   .nav { position: relative; }
-  .nav-links { display: none; }
-  .nav-links.open {
+  .nav-links {
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -812,8 +832,19 @@ legend, .label {
     background: var(--surface);
     border-bottom: 0.5px solid var(--line);
     box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.5);
+    /* geschlossen: unsichtbar und nicht anklickbar, gleitet beim Öffnen herunter */
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-14px);
+    transition: opacity 0.25s ease, transform 0.35s cubic-bezier(.2, .8, .2, 1), visibility 0s 0.35s;
   }
-  .nav-links.open a:not(.btn) { display: flex; min-height: 48px; padding: 0; font-size: 1.05rem; border-bottom: 0.5px solid var(--line); }
+  .nav-links.open { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+  .nav-links li { opacity: 0; transform: translateY(-8px); transition: opacity 0.25s ease, transform 0.35s cubic-bezier(.2, .8, .2, 1); }
+  .nav-links.open li { opacity: 1; transform: none; }
+  .nav-links.open li:nth-child(1) { transition-delay: 0.06s; }
+  .nav-links.open li:nth-child(2) { transition-delay: 0.12s; }
+  .nav-links.open li:nth-child(3) { transition-delay: 0.18s; }
+  .nav-links a:not(.btn) { display: flex; min-height: 48px; padding: 0; font-size: 1.05rem; border-bottom: 0.5px solid var(--line); }
   .nav-links .nav-cta { display: none; }
   .offer, .events { grid-template-columns: 1fr; }
   /* Handy: Foto oben, Überschrift beginnt erst im weichen Auslauf */
@@ -891,4 +922,8 @@ legend, .label {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-btn, .menu-icon i, .nav-links, .nav-links li { transition: none !important; }
 }
