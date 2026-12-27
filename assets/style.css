@@ -531,15 +531,23 @@ section { padding: 96px 0; }
 .event-day { font-size: 2rem; font-weight: 800; line-height: 1; }
 .event-month { font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
 
+/* Kursfoto liegt blass hinter Überschrift und Karten und läuft weich aus */
+#termine { position: relative; isolation: isolate; overflow: hidden; }
+#termine .section-head { max-width: 500px; }
 .events-photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 21 / 10;
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: 0;
+  width: 54%;
+  height: 580px;
   object-fit: cover;
-  object-position: 50% 25%;
-  border-radius: var(--r-md);
-  margin-bottom: 20px;
+  object-position: 100% 20%;
+  opacity: 0.75;
+  -webkit-mask-image: linear-gradient(to right, transparent 12%, #000 62%), linear-gradient(to bottom, #000 45%, transparent);
+  mask-image: linear-gradient(to right, transparent 12%, #000 62%), linear-gradient(to bottom, #000 45%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 
 .events {
@@ -776,6 +784,7 @@ legend, .label {
   .hero-grid, .request, .about { grid-template-columns: 1fr; gap: 40px; }
   .hero-grid > .orbit-col { order: -1; }
   .events { grid-template-columns: repeat(2, 1fr); }
+  #termine .section-head { max-width: 400px; }
   .event-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .orbit { --size: min(340px, calc(100% - 150px)); }
 
@@ -807,7 +816,16 @@ legend, .label {
   .nav-links.open a:not(.btn) { display: flex; min-height: 48px; padding: 0; font-size: 1.05rem; border-bottom: 0.5px solid var(--line); }
   .nav-links .nav-cta { display: none; }
   .offer, .events { grid-template-columns: 1fr; }
-  .events-photo { aspect-ratio: 3 / 2; margin-bottom: 16px; }
+  /* Handy: Foto oben, Überschrift beginnt erst im weichen Auslauf */
+  #termine { padding-top: 236px; }
+  .events-photo {
+    width: 100%;
+    height: 290px;
+    object-position: 100% 0;
+    opacity: 0.85;
+    -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 92%);
+    mask-image: linear-gradient(to bottom, #000 45%, transparent 92%);
+  }
   .orbit-list { margin-top: 18px; gap: 6px; }
   .orbit-list span { min-height: 36px; font-size: 0.85rem; padding: 0 12px 0 9px; }
 
