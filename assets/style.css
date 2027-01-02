@@ -923,7 +923,3 @@ legend, .label {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .menu-btn, .menu-icon i, .nav-links, .nav-links li { transition: none !important; }
-}

@@ -15,5 +15,9 @@ Statische Website für die Stillberatung von Inna Singer (GitHub Pages).
 Leitidee „rund ums“: der Stillkreis mit den sechs Themen. Hell = Milchweiß/Nachtblau, Dunkel = Nachtlicht.
 Rundschrift (`ui-rounded`, Fallback Nunito lokal), Systemschrift für Text. Keine externen Dienste, keine Cookies.
 
+## Suchmaschinen
+Titel, Beschreibung, Vorschau beim Teilen (`assets/img/vorschau.jpg`) und die Angaben für Google (JSON-LD) stehen im `<head>` der `index.html`; dazu `robots.txt` und `sitemap.xml`.
+Ändern sich Preis, Telefon, Region oder Themen, dort mit ändern. Offen: Anmeldung bei der Google Search Console und Google-Unternehmensprofil (braucht Innas Google-Konto).
+
 ## Cache
 Nach Änderungen an CSS/JS die Versionsnummer `?v=…` in den HTML-Dateien erhöhen, sonst zeigen Browser die alte Fassung.
